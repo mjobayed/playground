@@ -26,12 +26,15 @@ const windows = workspace.stackingOrder;
 // }
 
 // Check if window is excluded from capture
-const curDesktop = workspace.currentDesktop
+// const curDesktop = workspace.currentDesktop
+//
+// for (let w of windows) {
+//   if (w.desktops[0] == curDesktop) {
+//     if (w.excludeFromCapture == true) {
+//       w.excludeFromCapture = false
+//     }
+//   }
+// }
 
-for (let w of windows) {
-  if (w.desktops[0] == curDesktop) {
-    if (w.excludeFromCapture == true) {
-      w.excludeFromCapture = false
-    }
-  }
-}
+// Check if desktop is changed
+workspace.currentDesktopChanged.connect(() => print("Desktop changed"));
