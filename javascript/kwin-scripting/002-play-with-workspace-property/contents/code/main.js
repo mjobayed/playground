@@ -38,10 +38,5 @@ const windows = workspace.stackingOrder;
 
 // Check if desktop is changed
 workspace.currentDesktopChanged.connect((prev, next) =>
-  print(
-    "Desktop changed from: " +
-      prev.x11DesktopNumber +
-      " to: " +
-      next.x11DesktopNumber,
-  ),
+  print(`Desktop changed ${prev.x11DesktopNumber} -> ${next.x11DesktopNumber}`),
 );
