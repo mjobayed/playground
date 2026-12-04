@@ -46,3 +46,9 @@ const windows = workspace.stackingOrder;
 // Aparently opening the application launcher is considered opening: plasmashell
 // Opening krunner just returns empty
 workspace.windowAdded.connect((window) => print(`Added: ${window.caption}`));
+
+// Now check for window close
+// Works as intended 👍
+workspace.windowRemoved.connect((window) =>
+  print(`Removed: ${window.caption}`),
+);
