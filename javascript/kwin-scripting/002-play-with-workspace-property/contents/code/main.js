@@ -37,6 +37,12 @@ const windows = workspace.stackingOrder;
 // }
 
 // Check if desktop is changed
-workspace.currentDesktopChanged.connect((prev, next) =>
-  print(`Desktop changed ${prev.x11DesktopNumber} -> ${next.x11DesktopNumber}`),
-);
+// workspace.currentDesktopChanged.connect((prev, next) =>
+//   print(`Desktop changed ${prev.x11DesktopNumber} -> ${next.x11DesktopNumber}`),
+// );
+
+// Check which window is added
+// Meaning a new application window is opened
+// Aparently opening the application launcher is considered opening: plasmashell
+// Opening krunner just returns empty
+workspace.windowAdded.connect((window) => print(`Added: ${window.caption}`));
